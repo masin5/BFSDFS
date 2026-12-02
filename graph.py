@@ -9,14 +9,22 @@ class Graph:
 
     def add_vertex(self, v):
         # TODO: If v is not already in the dictionary, add v with an empty list.
-        pass
+        if v not in self.adj:
+            self.adj[v] = []
+
+
 
     def add_edge(self, u, v):
         # TODO: Add both vertices (if necessary).
         # TODO: Add v to u's list, unless it is already there.
         # TODO: Add u to v's list, unless it is already there.
         # Assume u != v. The graph is undirected.
-        pass
+        self.add_vertex(u)
+        self.add_vertex(v)
+        if v not in self.adj[u]:
+            self.adj[u].append(v)
+        if u not in self.adj[v]:
+            self.adj[v].append(u)
 
     def dfs(self, start):
         """Return a DFS visitation list starting at start."""
@@ -25,7 +33,21 @@ class Graph:
         #       unvisited neighbors in their stored order.
         # TODO: Start the helper at start and return order.
         # Assume start exists in self.adj.
-        pass
+        visited = set()
+        order = []
+
+        def visit(v):
+            visited.add(v)
+            order.append(v)
+
+            for neighbor in self.adj[v]:
+                if neighbor not in visited:
+                    visit(neighbor)
+
+        visit(start)
+
+        return order
+
 
     def bfs(self, start):
         """Return a BFS visitation list starting at start."""
@@ -37,4 +59,20 @@ class Graph:
         #       Mark neighbors visited when they enter the queue.
         # TODO: Return order.
         # Assume start exists in self.adj.
-        pass
+        visited = set()
+        order = []
+
+        queue = deque([start])
+        visited.add(start)
+
+        while queue:
+            v = queue.popleft()
+            order.append(v)
+
+            for neighbor in self.adj[v]:
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append(neighbor)
+
+        return order
+
